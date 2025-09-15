@@ -1,0 +1,21 @@
+# =========================
+# Docker
+# =========================
+docker-compose.override.yml
+docker-compose.*.yml
+*.tar
+
+# Editor / OS
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+pids/
+*.pid
+*.seed

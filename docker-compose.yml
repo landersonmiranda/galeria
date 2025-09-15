@@ -1,11 +1,13 @@
+version: "3.9"
+
 services:
   db:
     image: postgres
     restart: always
     environment:
-      POSTGRES_DB: imageapi
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
       - '5435:5432'
     volumes:
@@ -17,8 +19,8 @@ services:
     image: dpage/pgadmin4
     restart: always
     environment:
-      PGADMIN_DEFAULT_EMAIL: admin@admin.com
-      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
     ports:
       - '15432:80'
     depends_on:
@@ -39,8 +41,7 @@ services:
     networks:
       - imageapinetwork
     environment:
-      - "POSTGRES_HOST=db"
-
+      - POSTGRES_HOST=db
 
   app:
     build:
@@ -53,21 +54,13 @@ services:
     ports:
       - '3000:3000'
     networks:
-     - imageapinetwork
+      - imageapinetwork
     expose:
       - 3000
-
 
 networks:
   imageapinetwork:
     driver: bridge
 
-
-
-
 volumes:
   postgres-data:
-
-
-
-
